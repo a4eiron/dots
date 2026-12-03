@@ -1,0 +1,40 @@
+#!/usr/bin/env sh
+case "$1" in
+  vol-up)
+    wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+ -l 1.0
+    ;;
+  vol-down)
+    wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-
+    ;;
+  vol-mute)
+    wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+    ;;
+  mic-mute)
+    wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
+    if wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | grep -q MUTED; then
+      notify-send -h string:x-canonical-private-synchronous:osd-mic "Microphone" "Muted"
+    else
+      notify-send -h string:x-canonical-private-synchronous:osd-mic "Microphone" "Unmuted"
+    fi
+    exit 0
+    ;;
+  bri-up)
+    brightnessctl --class=backlight set +5% >/dev/null
+    bri=$(brightnessctl --class=backlight -m | awk -F, '{print substr($4, 1, length($4)-1)}')
+    notify-send -h int:value:"$bri" -h string:x-canonical-private-synchronous:osd-brightness "Brightness" "${bri}%"
+    exit 0
+    ;;
+  bri-down)
+    brightnessctl --class=backlight set 5%- >/dev/null
+    bri=$(brightnessctl --class=backlight -m | awk -F, '{print substr($4, 1, length($4)-1)}')
+    notify-send -h int:value:"$bri" -h string:x-canonical-private-synchronous:osd-brightness "Brightness" "${bri}%"
+    exit 0
+    ;;
+esac
+
+if wpctl get-volume @DEFAULT_AUDIO_SINK@ | grep -q MUTED; then
+  notify-send -h int:value:0 -h string:x-canonical-private-synchronous:osd-volume "Volume" "Muted"
+else
+  vol=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print int($2 * 100)}')
+  notify-send -h int:value:"$vol" -h string:x-canonical-private-synchronous:osd-volume "Volume" "${vol}%"
+fi
