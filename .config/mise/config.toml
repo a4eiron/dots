@@ -1,0 +1,6 @@
+[tools]
+go = "latest"
+java = "lts"
+node = "latest"
+pnpm = "latest"
+rust = "latest"

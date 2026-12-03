@@ -1,0 +1,24 @@
+prefer-no-csd
+
+environment {
+    QT_QPA_PLATFORMTHEME "qt6ct"
+}
+
+overview {
+    zoom 0.50
+    workspace-shadow {
+        off
+    }
+}
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+animations {
+    // off
+    slowdown 0.8
+}
+
+screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+

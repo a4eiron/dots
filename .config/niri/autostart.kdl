@@ -1,0 +1,2 @@
+spawn-at-startup "swaybg" "-i" "/home/nv/Pictures/miles.jpg" "-m" "fill"
+spawn-at-startup "qs" 
