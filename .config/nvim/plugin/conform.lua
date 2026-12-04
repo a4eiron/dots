@@ -23,7 +23,12 @@ require("conform").setup({
 	formatters = {
 		["clang-format"] = {
 			prepend_args = {
-				"--style={BasedOnStyle: LLVM, IndentWidth: 4}",
+				"--style={"
+					.. "BasedOnStyle: LLVM,"
+					.. "IndentWidth: 4,"
+					.. "AllowShortFunctionsOnASingleLine: false,"
+					.. "AllowShortBlocksOnASingleLine: false"
+					.. "}",
 			},
 		},
 

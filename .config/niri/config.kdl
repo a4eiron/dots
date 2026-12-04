@@ -6,7 +6,6 @@ include "keybinds.kdl"
 include "winrules.kdl"
 include "misc.kdl"
 
-
 workspace "terminal"
 
 window-rule {
@@ -19,6 +18,6 @@ workspace "browser"
 
 window-rule {
     match app-id="google-chrome$"
-    match app-id="brave-browser$"
+    match app-id="zen$"
     open-on-workspace "browser"
 }

@@ -3,6 +3,8 @@ layer-rule {
     place-within-backdrop true
 }
 
+
+
 window-rule {
     geometry-corner-radius 0
     clip-to-geometry true

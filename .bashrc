@@ -16,6 +16,12 @@ export PATH=$HOME/.local/bin:$PATH
 alias ..="cd .."
 alias ff="fastfetch"
 
+alias ga="git add"
+alias gc="git commit"
+alias gl="git log"
+alias glo="git log --oneline"
+alias gs="git status"
+
 alias dots='git --git-dir="$HOME/.dotfiles/" --work-tree="$HOME"'
 
 eval "$(mise activate bash)"
