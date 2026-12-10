@@ -1,8 +1,13 @@
 singleton Theme 1.0 Theme.qml
+singleton Niri 1.0 Niri.qml
 
 Bar 1.0 Bar.qml
+BarButton 1.0 BarButton.qml
 Battery 1.0 Battery.qml
 Clock 1.0 Clock.qml
+LogoMenu 1.0 LogoMenu.qml
+Media 1.0 Media.qml
+MenuPopup 1.0 MenuPopup.qml
 SysTray 1.0 SysTray.qml
+Volume 1.0 Volume.qml
 Workspaces 1.0 Workspaces.qml
-Powermenu 1.0 Powermenu.qml

@@ -1,5 +1,4 @@
 import QtQuick
-import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 
@@ -16,11 +15,9 @@ Scope {
         }
     }
 
-    readonly property int barHeight: 24
-
     SystemClock {
         id: clock
-        precision: SystemClock.Seconds
+        precision: SystemClock.Minutes
     }
 
     Variants {
@@ -29,16 +26,16 @@ Scope {
         PanelWindow {
             id: barWindow
             required property var modelData
+            // margins {
+            //     top: 6
+            //     left: 6
+            //     right: 6
+            // }
+
             screen: modelData
             visible: barScope.barVisible
-
-            implicitHeight: barScope.barHeight
-            color: "transparent"
-
-            margins {
-                left: 6
-                right: 6
-            }
+            implicitHeight: Theme.barHeight
+            color: Theme.barBg
 
             anchors {
                 top: true
@@ -46,33 +43,52 @@ Scope {
                 right: true
             }
 
-            Workspaces {
+            Row {
                 anchors.left: parent.left
+                anchors.leftMargin: 6
                 anchors.verticalCenter: parent.verticalCenter
-                height: parent.height
-                outputName: modelData.name
+                spacing: Theme.spacing
+
+                LogoMenu {}
+
+                Text {
+                    anchors.verticalCenter: parent.verticalCenter
+                    leftPadding: 6
+                    rightPadding: 12
+                    textFormat: Text.PlainText
+                    text: Niri.appName
+                    color: Theme.fg
+                    font.family: Theme.fontFamily
+                    font.pixelSize: Theme.fontSize
+                    font.bold: true
+                }
+
+                Workspaces {
+                    anchors.verticalCenter: parent.verticalCenter
+                    outputName: barWindow.modelData.name
+                }
             }
 
-            Clock {
+            Media {
                 anchors.centerIn: parent
-                currentDate: clock.date
             }
 
             Row {
                 anchors.right: parent.right
+                anchors.rightMargin: 6
                 anchors.verticalCenter: parent.verticalCenter
-                height: parent.height
-                spacing: 4
+                spacing: Theme.spacing
 
                 SysTray {
                     anchors.verticalCenter: parent.verticalCenter
                 }
 
-                Battery {
-                    anchors.verticalCenter: parent.verticalCenter
-                }
-                Powermenu {
-                    anchors.verticalCenter: parent.verticalCenter
+                Volume {}
+
+                Battery {}
+
+                Clock {
+                    currentDate: clock.date
                 }
             }
         }

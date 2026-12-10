@@ -1,78 +1,40 @@
 import QtQuick
 import Quickshell
-import Quickshell.Io
 
 Row {
     id: root
 
     required property string outputName
-    property var workspaces: []
 
-    spacing: 4
-
-    Process {
-        id: eventStream
-        command: ["niri", "msg", "-j", "event-stream"]
-        running: true
-
-        stdout: SplitParser {
-            onRead: line => {
-                try {
-                    const event = JSON.parse(line);
-                    if (event.WorkspacesChanged) {
-                        root.workspaces = event.WorkspacesChanged.workspaces.filter(ws => ws.output === root.outputName).sort((a, b) => a.idx - b.idx);
-                    } else if (event.WorkspaceActivated) {
-                        root.workspaces = root.workspaces.map(ws => {
-                            const updated = Object.assign({}, ws);
-                            if (ws.id === event.WorkspaceActivated.id) {
-                                updated.is_focused = event.WorkspaceActivated.focused;
-                                updated.is_active = true;
-                            } else {
-                                updated.is_active = false;
-                                if (event.WorkspaceActivated.focused) {
-                                    updated.is_focused = false;
-                                }
-                            }
-                            return updated;
-                        });
-                    }
-                } catch (e) {}
-            }
-        }
-    }
-
-    Process {
-        id: niriAction
-    }
+    spacing: Theme.spacing
 
     Repeater {
-        model: root.workspaces
+        model: Niri.workspaces.filter(w => w.output === root.outputName).sort((a, b) => a.idx - b.idx)
 
         Rectangle {
+            id: ws
             required property var modelData
 
-            implicitWidth: wsText.implicitWidth + 14
-            implicitHeight: root.parent ? root.parent.height - 2 : 26
-            color: modelData.is_active ? "white" : "transparent"
-            border.color: "white"
-            border.width: 1
-            radius: 0
+            width: Math.max(20, label.implicitWidth + 10)
+            height: 20
+            radius: Theme.radius
+            color: modelData.is_urgent ? Theme.critical : modelData.is_active ? Theme.accent : area.containsMouse ? Theme.hoverBg : "transparent"
 
             Text {
-                id: wsText
+                id: label
                 anchors.centerIn: parent
-                text: modelData.name ? modelData.name : modelData.idx
-                color: modelData.is_active ? "black" : "white"
-                font.pixelSize: 14
-                font.family: "Helix Mono"
+                text: ws.modelData.name || ws.modelData.idx
+                color: ws.modelData.is_active || ws.modelData.is_urgent ? Theme.accentFg : Theme.fgMuted
+                font.family: Theme.fontFamily
+                font.pixelSize: Theme.fontSize
+                // font.bold: ws.modelData.is_active
             }
 
             MouseArea {
+                id: area
                 anchors.fill: parent
-                onClicked: {
-                    niriAction.command = ["niri", "msg", "action", "focus-workspace", String(modelData.idx)];
-                    niriAction.running = true;
-                }
+                hoverEnabled: true
+                onClicked: Quickshell.execDetached(["sh", "-c", "niri msg action focus-monitor \"$1\" && niri msg action focus-workspace \"$2\"", "sh", root.outputName, String(ws.modelData.idx)])
             }
         }
     }

@@ -1,9 +1,7 @@
 //@ pragma UseQApplication
+//@ pragma IconTheme Papirus-Dark
 import Quickshell
-import QtQuick
 
 ShellRoot {
-    id: root
-
     Bar {}
 }
