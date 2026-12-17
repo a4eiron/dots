@@ -39,3 +39,17 @@ map("n", "<ESC>", ":nohlsearch<CR>", { desc = "Clear search highlight", silent =
 map("n", "\\d", function()
 	vim.diagnostic.config({ virtual_text = not vim.diagnostic.config().virtual_text })
 end, { desc = "Toggle diagnostics", silent = true })
+
+map("n", "<leader>ff", "<cmd>Pick files<CR>", { silent = true })
+map("n", "<leader><leader>", "<cmd>Pick buffers<CR>", { silent = true })
+map("n", "<leader>fh", "<cmd>Pick help<CR>", { silent = true })
+map("n", "<leader>fm", "<cmd>Pick manpages<CR>", { silent = true })
+
+vim.api.nvim_create_autocmd("LspAttach", {
+	callback = function(ev)
+		local client = vim.lsp.get_client_by_id(ev.data.client_id)
+		if client then
+			vim.notify("LSP attached: " .. client.name)
+		end
+	end,
+})

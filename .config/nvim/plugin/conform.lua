@@ -16,8 +16,6 @@ require("conform").setup({
 		go = { "goimports" },
 		lua = { "stylua" },
 		python = { "ruff" },
-		typescript = { "oxfmt" },
-		javascript = { "oxfmt" },
 	},
 
 	formatters = {
@@ -30,10 +28,6 @@ require("conform").setup({
 					.. "AllowShortBlocksOnASingleLine: false"
 					.. "}",
 			},
-		},
-
-		oxfmt = {
-			require_cwd = false,
 		},
 	},
 

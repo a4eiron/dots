@@ -23,7 +23,7 @@ BarButton {
                 {
                     label: "Lock",
                     danger: false,
-                    cmd: ["loginctl", "lock-session"]
+                    cmd: ["swaylock"]
                 },
                 {
                     label: "Suspend",
